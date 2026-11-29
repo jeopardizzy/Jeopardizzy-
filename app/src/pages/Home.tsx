@@ -5,6 +5,7 @@ import { dailyStamp } from "../lib/random";
 import { useMotionSafe } from "../lib/useMotionSafe";
 import Toggles from "../components/Toggles";
 import TrialBadge from "../components/TrialBadge";
+import WeeklyCard from "../components/WeeklyCard";
 
 /**
  * Home: the Daily Board card, front and center. Sections live in the
@@ -63,6 +64,8 @@ export default function Home() {
           </p>
         )}
       </motion.section>
+
+      <WeeklyCard />
 
       <motion.p
         initial={reduce ? false : { opacity: 0 }}

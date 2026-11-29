@@ -15,6 +15,10 @@ import { platformAdapter } from "./lib/purchases";
 import { useEntitlement } from "./store/entitlementStore";
 import PartyJoin from "./pages/PartyJoin";
 import BoardBuilder from "./pages/BoardBuilder";
+import WeeklyBoard from "./pages/WeeklyBoard";
+import { useWeekly } from "./store/weeklyStore";
+import { leaderboardAdapter } from "./lib/leaderboard";
+import { weekStartMs } from "./lib/weekly";
 import AppLinks from "./party/AppLinks";
 
 /** Shell with the permanent sidebar — hidden during an active team game. */
@@ -35,8 +39,14 @@ export default function App() {
   // Ask the store once per launch whether Full Club is owned.
   useEffect(() => {
     void useEntitlement.getState().init(platformAdapter());
+    // Weekly Board: quiet leaderboard sign-in, post any score still waiting
+    void useWeekly.getState().init(leaderboardAdapter(weekStartMs));
+    // coming back to the app: the week may have turned or a ranked try's clock run out
+    const onVisible = () => document.visibilityState === "visible" && useWeekly.getState().refresh();
+    document.addEventListener("visibilitychange", onVisible);
     // quizmaster voice manifest, so the first tile can speak without waiting
     void loadVoice();
+    return () => document.removeEventListener("visibilitychange", onVisible);
   }, []);
 
   // Browsers require a user gesture before audio can start.
@@ -66,6 +76,7 @@ export default function App() {
           <Route path="/guides" element={<Guides />} />
           <Route path="/join/:code/:key" element={<PartyJoin />} />
           <Route path="/build" element={<BoardBuilder />} />
+          <Route path="/weekly" element={<WeeklyBoard />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AppShell>
