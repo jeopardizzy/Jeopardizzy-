@@ -4,8 +4,7 @@ Prepared November 29, 2026 on branch `weekly-board`. Plan and decisions: docs/le
 
 ## What's new (store "What's New" text)
 
-- Weekly Board: the same 25 clues for every player, a new board every Sunday. You get 10 minutes
-  and one ranked try a week.
+- Weekly Board: the same 25 clues for every player, a new board every Sunday. You get 10 minutes and one ranked try a week.
 - iPhone and iPad: see how you rank on Game Center.
 - Practise the week's board as often as you like after your ranked try.
 
