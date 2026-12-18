@@ -4,6 +4,7 @@
 const fs = require("fs");
 const vm = require("vm");
 const path = require("path");
+const { cleanCountry, cleanDrills, assertClean, report } = require("./clean.cjs");
 const [src, outDir] = process.argv.slice(2);
 const html = fs.readFileSync(src, "utf8");
 const a = html.indexOf("<script>"), b = html.lastIndexOf("</script>");
@@ -40,12 +41,19 @@ const write = (name, obj) => {
   fs.writeFileSync(path.join(outDir, name), s);
   console.log(name, (s.length / 1024).toFixed(0) + " KB");
 };
-write("uk.json", out.UKD);
-write("us.json", { ...out.USD, GROUPS: out.USG });
-write("drills.json", { MON: out.MON, DYN: out.DYN, PM: out.PM, PMG: out.PMG, UGOV: out.UGOV });
+// all-ages filter (tools/history/clean.cjs): no alcohol, drug or tobacco content
+const uk = cleanCountry(out.UKD);
+const us = { ...cleanCountry(out.USD), GROUPS: out.USG };
+const drills = cleanDrills({ MON: out.MON, DYN: out.DYN, PM: out.PM, PMG: out.PMG, UGOV: out.UGOV });
+assertClean(uk, "uk");
+assertClean(us, "us");
+assertClean(drills, "drills");
+console.log("all-ages filter:", JSON.stringify(report));
+write("uk.json", uk);
+write("us.json", us);
+write("drills.json", drills);
 write("meta.json", { CATN: out.CATN, FCAT: out.FCAT, OMODES: out.OMODES, GP: out.GP, KR_SRC: out.KR_SRC, KR_DATE_SRC: out.KR_DATE_SRC, KF: out.KF });
-const u = out.UKD;
+const u = uk;
 console.log("UK: notes", u.NOTES.length, "timeline", u.TL.length, "figures", u.FIG.length, "cards", u.CARDS.length,
   "questions", u.QS.length, "prompts", u.CT.length, "diagrams", u.DGS.length, "glossary", u.GLOSS.length, "olympiad", u.BANK.length, "NB", JSON.stringify(u.NB));
-console.log("US keys", Object.keys(out.USD), "section keys", Object.keys(out.US));
 console.log("drills: monarchs", out.MON.length, "PMs", out.PM.length);

@@ -69,6 +69,32 @@ describe("Country Studies data", () => {
   });
 });
 
+describe("all ages (no alcohol, drug or tobacco content)", () => {
+  // same list as tools/history/clean.cjs, which removes them when the data is extracted
+  const BANNED =
+    /\b(opium|tobacco|gin|alcohol\w*|beer|ales?|alehouses?|wine|whisk(?:e)?y|rum|brandy|drunk\w*|drinking|liquor|tavern\w*|pubs?|brew(?:er|ery|eries|ing)|drugs?|addict\w*|smok(?:er|ers|ed|ing)|cigar\w*|narcotic\w*|cocaine|heroin|cannabis|intoxicat\w*|prohibition)\b/i;
+
+  it("no course text names one", () => {
+    const found: string[] = [];
+    const walk = (x: unknown, path: string) => {
+      if (typeof x === "string") {
+        const plain = x.replace(/<[^>]+>/g, " ");
+        const m = plain.match(BANNED);
+        if (m) found.push(`${path}: ${m[0]}`);
+      } else if (Array.isArray(x)) x.forEach((y, i) => walk(y, `${path}[${i}]`));
+      else if (x && typeof x === "object") Object.entries(x).forEach(([k, y]) => walk(y, `${path}.${k}`));
+    };
+    walk(uk, "uk");
+    walk(us, "us");
+    walk(drills, "drills");
+    expect(found).toEqual([]);
+  });
+
+  it("the Opium Wars appear under their other name", () => {
+    expect(UK.TL.some((t) => t[3].includes("First Anglo-Chinese War"))).toBe(true);
+  });
+});
+
 describe("periods", () => {
   it("every chapter, card, question, prompt and figure belongs to exactly one British period", () => {
     for (const [kind, list] of [
