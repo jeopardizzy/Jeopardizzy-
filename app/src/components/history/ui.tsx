@@ -116,4 +116,13 @@ export function OpenStaxCredit() {
   );
 }
 
+/** British History notes are compiled from openly available sources. */
+export function UkSources() {
+  return (
+    <p className="mt-6 text-xs leading-relaxed text-mute">
+      British History is compiled and rewritten as study notes from openly available sources. Prime ministers’ parties and dates follow the GOV.UK “Past Prime Ministers” list.
+    </p>
+  );
+}
+
 export const shortTitle = (t: string) => t.split(" (")[0];

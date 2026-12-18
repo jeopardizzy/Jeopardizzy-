@@ -11,7 +11,7 @@ import StudyView from "../components/history/StudyView";
 import TestView from "../components/history/TestView";
 import OlympiadView from "../components/history/OlympiadView";
 import DrillsView from "../components/history/DrillsView";
-import { Card, OpenStaxCredit, Pill } from "../components/history/ui";
+import { Card, OpenStaxCredit, Pill, UkSources } from "../components/history/ui";
 
 const VIEWS = [
   ["home", "🏠", "Home"],
@@ -163,7 +163,7 @@ function CountryStudy({ country, view, sub }: { country: Country; view: View; su
         {view === "olympiad" && <OlympiadView b={bundle} period={period} />}
         {view === "drills" && <DrillsView b={bundle} period={period} />}
 
-        {country === "us" && <OpenStaxCredit />}
+        {country === "us" ? <OpenStaxCredit /> : <UkSources />}
       </div>
     </main>
   );
