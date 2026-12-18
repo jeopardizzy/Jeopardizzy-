@@ -2,7 +2,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 
 /**
  * Permanent app navigation (per the home-screen redesign):
- * logo on top, then Today / Guides / Workbook / Trivia Night. One nav element:
+ * logo on top, then Today / Guides / Workbook / Trivia Night / History. One nav element:
  * bottom bar on mobile, left sidebar on desktop. Hidden during an active
  * team game (the shell drops it).
  */
@@ -12,6 +12,7 @@ const ITEMS = [
   { to: "/guides", emoji: "📖", label: "Guides" },
   { to: "/workbook", emoji: "✏️", label: "Workbook" },
   { to: "/sets", emoji: "🎯", label: "Trivia Night" },
+  { to: "/history", emoji: "🌍", label: "History" },
 ];
 
 export default function Sidebar() {
