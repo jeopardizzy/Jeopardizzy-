@@ -54,3 +54,14 @@ export function canUseLevel(level: Level, fullClub: boolean): boolean {
 export function canDrill(fullClub: boolean): boolean {
   return fullClub;
 }
+
+/**
+ * Country Studies: British History's first period (Medieval, 1066–1485) and
+ * US History (one section so far) are free; every other British period, and
+ * "All periods", come with Full Club.
+ */
+export const FREE_HISTORY_PERIOD = "med";
+
+export function canUseHistoryPeriod(country: "uk" | "us", period: string, fullClub: boolean): boolean {
+  return fullClub || country === "us" || period === FREE_HISTORY_PERIOD;
+}

@@ -87,3 +87,44 @@ button {
     transform: none;
   }
 }
+
+/* ---------- Country Studies (history): diagrams, highlights, flashcards ---------- */
+.history .kw-date { color: #8a5a00; background: #fbf0d3; border-radius: 4px; padding: 0 3px; font-weight: 600; white-space: nowrap; }
+.history .kw-person { color: var(--color-sage-deep); font-weight: 700; }
+.history .kw-event { font-weight: 600; background: linear-gradient(transparent 62%, #f3e2b3 62%); }
+.history .kw-number { color: #8a5a00; font-weight: 600; }
+.history .rich-bold { font-weight: 700; background: linear-gradient(transparent 58%, var(--color-sage-soft) 58%); }
+.history mark { background: var(--color-butter); color: inherit; border-radius: 3px; padding: 0 1px; }
+
+.history .dg { margin: 18px 0; padding: 16px; background: #fff; border: 1px solid var(--color-line); border-radius: 14px; }
+.history .dg figcaption { font-weight: 700; font-size: 15px; margin-bottom: 12px; }
+.history .dg h5 { margin: 12px 0 4px; font-weight: 700; font-size: 14px; }
+.history .drow { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; justify-content: center; }
+.history .dbx { flex: 1 1 140px; max-width: 240px; background: var(--color-cream); border: 1px solid var(--color-line); border-radius: 10px; padding: 8px 10px; font-size: 13px; line-height: 1.45; }
+.history .dbx b { display: block; color: var(--color-sage-deep); font-size: 13.5px; }
+.history .dbx span { color: var(--color-mute); }
+.history .dbx.y { border-color: var(--color-butter-deep); background: #fbf3e0; }
+.history .dbx.g { border-color: var(--color-sage); background: #eef3ee; }
+.history .dr, .history .darr { color: var(--color-sage); font-weight: 700; align-self: center; text-align: center; }
+.history .darr { margin: 6px 0; }
+.history .lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.history .lane .dbx { max-width: none; }
+.history .lane h5 { margin: 0 0 8px; }
+.history .brow { display: grid; grid-template-columns: 84px 1fr 86px; gap: 8px; align-items: center; font-size: 13px; margin: 5px 0; }
+.history .bb { height: 12px; background: #ecebe3; border-radius: 6px; overflow: hidden; }
+.history .bb i { display: block; height: 100%; background: var(--color-sage); }
+@media (max-width: 640px) {
+  .history .lanes { grid-template-columns: 1fr; }
+  .history .brow { grid-template-columns: 70px 1fr 64px; }
+}
+
+.history .flip-card { perspective: 1200px; }
+.history .flip-inner { position: relative; height: 320px; transition: transform 0.55s; transform-style: preserve-3d; }
+.history .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+.history .flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.history .flip-back { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  .history .flip-inner { transition: none; }
+}
+.history details > summary { list-style: none; }
+.history details > summary::-webkit-details-marker { display: none; }

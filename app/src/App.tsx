@@ -16,6 +16,7 @@ import { useEntitlement } from "./store/entitlementStore";
 import PartyJoin from "./pages/PartyJoin";
 import BoardBuilder from "./pages/BoardBuilder";
 import WeeklyBoard from "./pages/WeeklyBoard";
+import History from "./pages/History";
 import { useWeekly } from "./store/weeklyStore";
 import { leaderboardAdapter } from "./lib/leaderboard";
 import { weekStartMs } from "./lib/weekly";
@@ -77,6 +78,10 @@ export default function App() {
           <Route path="/join/:code/:key" element={<PartyJoin />} />
           <Route path="/build" element={<BoardBuilder />} />
           <Route path="/weekly" element={<WeeklyBoard />} />
+          <Route path="/history" element={<History />} />
+          <Route path="/history/:country" element={<History />} />
+          <Route path="/history/:country/:view" element={<History />} />
+          <Route path="/history/:country/:view/:sub" element={<History />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AppShell>
