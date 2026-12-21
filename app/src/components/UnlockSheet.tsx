@@ -9,6 +9,7 @@ const INCLUDED = [
   "All 18 team games — every Idiom Arena, Book Club and Classic Vault set",
   "Workbook at every level: Medium, Hard and All levels",
   "“Practice these” drills from your training notes",
+  "Country Studies: every period of British history, 1066 to 2010",
 ];
 
 const NOTICES = {
